@@ -3,7 +3,7 @@ import websockets
 import json
 
 async def test_websocket():
-    uri = "wss://smart-chat-app-31.preview.emergentagent.com/ws/chat"
+    uri = "wss://smart-chat-app-31.preview.emergentagent.com/api/ws/chat"
     
     try:
         print(f"Connecting to {uri}...")

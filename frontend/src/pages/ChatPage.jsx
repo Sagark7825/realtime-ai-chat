@@ -49,24 +49,27 @@ const ChatPage = () => {
     if (!isUsernameSet) return;
 
     // Connect to WebSocket
-    const ws = io(WS_URL, {
-      path: '/ws/chat',
-      transports: ['websocket', 'polling'],
-    });
+    const ws = new WebSocket(WS_URL);
 
-    ws.on('connect', () => {
+    ws.onopen = () => {
       setIsConnected(true);
       toast.success('Connected to chat');
-    });
+    };
 
-    ws.on('disconnect', () => {
+    ws.onclose = () => {
       setIsConnected(false);
       toast.error('Disconnected from chat');
-    });
+    };
 
-    ws.on('message', (data) => {
+    ws.onerror = (error) => {
+      console.error('WebSocket error:', error);
+      toast.error('Connection error');
+    };
+
+    ws.onmessage = (event) => {
+      const data = JSON.parse(event.data);
       setMessages((prev) => [...prev, data]);
-    });
+    };
 
     setSocket(ws);
 

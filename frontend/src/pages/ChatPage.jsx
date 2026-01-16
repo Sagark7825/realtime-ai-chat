@@ -88,13 +88,13 @@ const ChatPage = () => {
 
   const handleSendMessage = (e) => {
     e.preventDefault();
-    if (messageInput.trim() && socket) {
+    if (messageInput.trim() && socket && socket.readyState === WebSocket.OPEN) {
       const messageData = {
         username,
         text: messageInput.trim(),
       };
 
-      socket.emit('send_message', messageData);
+      socket.send(JSON.stringify(messageData));
       setMessageInput('');
     }
   };

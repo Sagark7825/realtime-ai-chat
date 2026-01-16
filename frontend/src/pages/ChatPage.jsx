@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import { io } from 'socket.io-client';
 import axios from 'axios';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
@@ -12,7 +11,7 @@ import { toast } from 'sonner';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
-const WS_URL = BACKEND_URL.replace('https://', 'wss://').replace('http://', 'ws://');
+const WS_URL = `${BACKEND_URL.replace('https://', 'wss://').replace('http://', 'ws://')}/ws/chat`;
 
 const ChatPage = () => {
   const [username, setUsername] = useState('');

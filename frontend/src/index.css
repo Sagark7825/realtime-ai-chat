@@ -113,3 +113,10 @@ code {
         border-bottom-color: inherit;
     }
 }
+
+/* -------------------- */
+/* Hide Emergent badge */
+/* -------------------- */
+#emergent-badge, .emergent-button, div[class*="emergent"] {
+    display: none !important;
+}

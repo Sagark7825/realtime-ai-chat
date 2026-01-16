@@ -106,7 +106,7 @@ async def get_messages():
     return messages
 
 # WebSocket endpoint
-@api_router.websocket("/ws/chat")
+@app.websocket("/api/ws/chat")
 async def websocket_endpoint(websocket: WebSocket):
     await manager.connect(websocket)
     try:

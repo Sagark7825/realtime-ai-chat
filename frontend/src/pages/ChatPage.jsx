@@ -32,7 +32,6 @@ const ChatPage = () => {
   }, [messages]);
 
   useEffect(() => {
-    // Load chat history
     const loadMessages = async () => {
       try {
         const response = await axios.get(`${API}/messages`);
@@ -41,14 +40,12 @@ const ChatPage = () => {
         console.error('Error loading messages:', error);
       }
     };
-
     loadMessages();
   }, []);
 
   useEffect(() => {
     if (!isUsernameSet) return;
 
-    // Connect to WebSocket
     const ws = new WebSocket(WS_URL);
 
     ws.onopen = () => {
@@ -73,9 +70,7 @@ const ChatPage = () => {
 
     setSocket(ws);
 
-    return () => {
-      ws.close();
-    };
+    return () => ws.close();
   }, [isUsernameSet]);
 
   const handleSetUsername = (e) => {
@@ -93,7 +88,6 @@ const ChatPage = () => {
         username,
         text: messageInput.trim(),
       };
-
       socket.send(JSON.stringify(messageData));
       setMessageInput('');
     }
@@ -107,25 +101,21 @@ const ChatPage = () => {
   if (!isUsernameSet) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 p-4">
-        <Card className="w-full max-w-md p-8 shadow-xl backdrop-blur-sm bg-white/80 dark:bg-gray-900/80 border-2" data-testid="username-setup-card">
+        <Card className="w-full max-w-md p-8 shadow-xl backdrop-blur-sm bg-white/80 dark:bg-gray-900/80 border-2">
           <div className="flex flex-col items-center space-y-6">
-            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
-              <MessageCircle className="w-10 h-10 text-white" />
-            </div>
             <div className="text-center space-y-2">
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                AI Chat Room
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
+                Welcome to Chat
               </h1>
-              <p className="text-muted-foreground">Chat with AI in real-time</p>
+              <p className="text-muted-foreground">Enter your name to start chatting</p>
             </div>
             <form onSubmit={handleSetUsername} className="w-full space-y-4">
               <div className="space-y-2">
                 <label className="text-sm font-medium" htmlFor="username">
-                  Enter your name
+                  Name
                 </label>
                 <Input
                   id="username"
-                  data-testid="username-input"
                   type="text"
                   placeholder="Your name..."
                   value={username}
@@ -135,7 +125,6 @@ const ChatPage = () => {
                 />
               </div>
               <Button
-                data-testid="start-chat-button"
                 type="submit"
                 className="w-full h-12 text-lg bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
               >
@@ -149,8 +138,7 @@ const ChatPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900" data-testid="chat-page">
-      {/* Header */}
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       <header className="border-b bg-white/80 dark:bg-gray-900/80 backdrop-blur-md sticky top-0 z-10">
         <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center space-x-3">
@@ -158,8 +146,8 @@ const ChatPage = () => {
               <MessageCircle className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                AI Chat Room
+              <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">
+                Chat
               </h1>
               <p className="text-xs text-muted-foreground">
                 {isConnected ? (
@@ -178,7 +166,6 @@ const ChatPage = () => {
               {username}
             </div>
             <Button
-              data-testid="theme-toggle-button"
               variant="ghost"
               size="icon"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
@@ -190,9 +177,8 @@ const ChatPage = () => {
         </div>
       </header>
 
-      {/* Chat Messages */}
       <div className="max-w-5xl mx-auto px-4 py-6">
-        <Card className="shadow-xl backdrop-blur-sm bg-white/80 dark:bg-gray-900/80 border-2" data-testid="chat-messages-container">
+        <Card className="shadow-xl backdrop-blur-sm bg-white/80 dark:bg-gray-900/80 border-2">
           <ScrollArea className="h-[calc(100vh-280px)] p-6">
             <div className="space-y-4">
               {messages.length === 0 ? (
@@ -202,23 +188,24 @@ const ChatPage = () => {
                     No messages yet
                   </p>
                   <p className="text-sm text-muted-foreground mt-2">
-                    Start a conversation with the AI!
+                    Start a conversation!
                   </p>
                 </div>
               ) : (
                 messages.map((msg, index) => (
                   <div
                     key={msg.id || index}
-                    data-testid={msg.isAI ? 'ai-message' : 'user-message'}
                     className={`flex items-start space-x-3 animate-slide-up ${
                       msg.isAI ? 'flex-row' : 'flex-row-reverse space-x-reverse'
                     }`}
                   >
-                    <Avatar className={`w-10 h-10 ${
-                      msg.isAI
-                        ? 'bg-gradient-to-br from-purple-500 to-pink-500'
-                        : 'bg-gradient-to-br from-blue-500 to-cyan-500'
-                    }`}>
+                    <Avatar
+                      className={`w-10 h-10 ${
+                        msg.isAI
+                          ? 'bg-gradient-to-br from-purple-500 to-pink-500'
+                          : 'bg-gradient-to-br from-blue-500 to-cyan-500'
+                      }`}
+                    >
                       <AvatarFallback className="text-white font-semibold">
                         {msg.isAI ? <Sparkles className="w-5 h-5" /> : <User className="w-5 h-5" />}
                       </AvatarFallback>
@@ -253,11 +240,9 @@ const ChatPage = () => {
             </div>
           </ScrollArea>
 
-          {/* Message Input */}
           <div className="border-t p-4 bg-white/50 dark:bg-gray-900/50">
             <form onSubmit={handleSendMessage} className="flex space-x-2">
               <Input
-                data-testid="message-input"
                 type="text"
                 placeholder="Type your message..."
                 value={messageInput}
@@ -266,7 +251,6 @@ const ChatPage = () => {
                 disabled={!isConnected}
               />
               <Button
-                data-testid="send-message-button"
                 type="submit"
                 disabled={!messageInput.trim() || !isConnected}
                 className="h-12 px-6 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
